@@ -1,0 +1,349 @@
+package com.example.assessment1ui
+
+import android.os.Bundle
+import android.widget.DatePicker
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.annotation.RequiresApi
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material3.Button
+import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.Divider
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.rememberDatePickerState
+import androidx.compose.material3.rememberTopAppBarState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ComposableOpenTarget
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+            EventMenuBar()
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun EventMenuBar() {
+    val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(rememberTopAppBarState())
+
+    Scaffold(
+        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+
+        topBar = {
+            CenterAlignedTopAppBar(
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.primaryContainer,
+                    titleContentColor = MaterialTheme.colorScheme.primary,
+                ),
+                title = {
+                    Text(
+                        "New Event",
+                    )
+                },
+                navigationIcon = {
+                    IconButton(onClick = { /**/ }) {
+                        Icon(
+                            imageVector = Icons.Filled.ArrowBack,
+                            contentDescription = "Icon for Back Button"
+                        )
+                    }
+                },
+                actions = {
+                    IconButton(onClick = { /**/ }) {
+                        Icon(
+                            imageVector = Icons.Filled.Notifications,
+                            contentDescription = "Icon for Notif Button"
+                        )
+                    }
+                },
+                scrollBehavior = scrollBehavior,
+            )
+        },
+    )
+    { innerPadding ->  EventContent(innerPadding) }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun EventContent(innerPadding: PaddingValues) { //add contents here
+    var eventTitle by remember { mutableStateOf("") }
+    var eventDescription by remember { mutableStateOf("") }
+    var eventLocation by remember { mutableStateOf("") }
+    val activityType = listOf("On-campus", "Social/Fun", "Study", "Exercise")
+    var isExpanded by remember { mutableStateOf(false) }
+    var selectedActivity by remember { mutableStateOf(activityType[0]) }
+    var pollTitle by remember { mutableStateOf("") }
+    var isTitleEnabled by remember { mutableStateOf(false) }
+    var timeSlotList by remember { mutableStateOf(listOf("")) }
+    isTitleEnabled = timeSlotList.size > 1
+    var eventDate by remember { mutableStateOf("") }
+    val datePickerState = rememberDatePickerState()
+    var showDatePicker by remember { mutableStateOf(false) }
+
+
+    fun addTimeSlot() {
+        timeSlotList = timeSlotList + ""
+    }
+
+    fun removeLastTimeSlot() {
+        if (timeSlotList.isNotEmpty()) {
+            val updatedList = timeSlotList.toMutableList()
+            updatedList.removeLast()
+            timeSlotList = updatedList.toList()
+        }
+    }
+
+    fun onCancelClicked() {
+    }
+
+    fun onConfirmClicked() {
+    }
+
+    LazyColumn(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(innerPadding),
+        contentPadding = PaddingValues(16.dp)
+    ) {
+        item {
+            OutlinedTextField(
+                value = eventTitle,
+                onValueChange = { eventTitle = it },
+                label = { Text("Event Title") },
+                modifier = Modifier.fillMaxWidth(),
+                colors = androidx.compose.material3.TextFieldDefaults.textFieldColors(
+                    containerColor = Color.Transparent
+                )
+            )
+            OutlinedTextField(
+                value = eventDescription,
+                onValueChange = { eventDescription = it },
+                label = { Text("Event Description") },
+                modifier = Modifier.fillMaxWidth(),
+                colors = androidx.compose.material3.TextFieldDefaults.textFieldColors(
+                    containerColor = Color.Transparent
+                )
+            )
+            OutlinedTextField(
+                value = eventLocation,
+                onValueChange = { eventLocation = it },
+                label = { Text("Event Location") },
+                modifier = Modifier.fillMaxWidth(),
+                colors = androidx.compose.material3.TextFieldDefaults.textFieldColors(
+                    containerColor = Color.Transparent
+                )
+            )
+
+            if (showDatePicker) {
+                DatePickerDialog(
+                    onDismissRequest = { /**/ },
+                    confirmButton = { /**/ },
+                    dismissButton = { /**/ }
+                )
+                {
+                    DatePicker(state = datePickerState)
+                }
+            }
+
+            if (showDatePicker) {
+                DatePickerDialog(
+                    onDismissRequest = { /**/ },
+                    confirmButton = {
+                        TextButton(
+                            onClick = {
+                                showDatePicker = false
+                            }
+                        ) { Text("Confirm") }
+                    },
+                    dismissButton = {
+                        TextButton(
+                            onClick = {
+                                showDatePicker = false
+                            }
+                        ) { Text("Cancel") }
+                    }
+                )
+                {
+                    DatePicker(state = datePickerState)
+                }
+            }
+
+            OutlinedTextField(
+                modifier = Modifier
+                    .padding(bottom = 10.dp)
+                    .fillMaxWidth(),
+                value = eventDate,
+                onValueChange = { eventDate = it },
+                singleLine = true,
+                label = { Text("Event Date") },
+                trailingIcon = {
+                    IconButton(onClick = { showDatePicker = true }) {
+                        Icon(Icons.Filled.DateRange, contentDescription = "Event Date")
+                    }
+                }
+            )
+
+            ExposedDropdownMenuBox(
+                expanded = isExpanded,
+                onExpandedChange = { isExpanded = it },
+            ) {
+                TextField(
+                    modifier = Modifier
+                        .menuAnchor()
+                        .fillMaxWidth()
+                        .focusProperties {
+                            canFocus = false
+                        }
+                        .padding(bottom = 8.dp),
+                    readOnly = true,
+                    value = selectedActivity,
+                    onValueChange = {},
+                    label = { Text("Activity Type") },
+                    trailingIcon = {
+                        ExposedDropdownMenuDefaults.TrailingIcon(expanded = isExpanded)
+                    },
+                )
+                ExposedDropdownMenu(
+                    expanded = isExpanded,
+                    onDismissRequest = { isExpanded = false }
+                )
+                {
+                    activityType.forEach { selectionOption ->
+                        DropdownMenuItem(
+                            text = { Text(selectionOption) },
+                            onClick = {
+                                selectedActivity = selectionOption
+                                isExpanded = false
+                            },
+                            contentPadding = ExposedDropdownMenuDefaults.ItemContentPadding,
+                        )
+                    }
+                }
+            }
+
+            Divider(modifier = Modifier.padding(vertical = 24.dp))
+
+            OutlinedTextField(
+                value = pollTitle,
+                onValueChange = { pollTitle = it },
+                label = { Text("Poll Title") },
+                modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
+                enabled = isTitleEnabled
+            )
+        }
+        items(timeSlotList.size) { index ->
+            OutlinedTextField(
+                value = timeSlotList[index],
+                onValueChange = {
+                    val updatedList = timeSlotList.toMutableList()
+                    updatedList[index] = it
+                    timeSlotList = updatedList
+                },
+                label = { Text("Time Slot ${index + 1}") },
+                modifier = Modifier.fillMaxWidth(),
+                colors = androidx.compose.material3.TextFieldDefaults.textFieldColors(
+                    containerColor = Color.Transparent
+                )
+            )
+        }
+
+        item {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(20.dp),
+                horizontalArrangement = if (timeSlotList.size > 1) Arrangement.SpaceEvenly else Arrangement.Center
+            ) {
+                Button(
+                    onClick = { addTimeSlot() },
+                    modifier = Modifier.padding(top = 8.dp),
+                ) {
+                    Text("Add Time Slot")
+                }
+                Spacer(modifier = Modifier.width(5.dp))
+                if (timeSlotList.size > 1) {
+                    Button(
+                        onClick = { removeLastTimeSlot() },
+                        modifier = Modifier.padding(top = 8.dp)
+                    ) {
+                        Text("Remove Time Slot")
+                    }
+                }
+            }
+        }
+
+        item {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(50.dp),
+                horizontalArrangement = if (timeSlotList.size > 1) Arrangement.SpaceEvenly else Arrangement.Absolute.Center
+            ) {
+                Button(
+                    onClick = { onCancelClicked() },
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text("Cancel")
+                }
+                Spacer(modifier = Modifier.width(20.dp))
+                Button(
+                    onClick = { onConfirmClicked() },
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text("Confirm")
+                }
+            }
+        }
+    }
+}
+
+
+@Preview(showBackground = true)
+@Composable
+fun MainPreview() {
+    EventMenuBar()
+}

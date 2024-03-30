@@ -1,0 +1,90 @@
+package com.example.shreya
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+              Navigation()
+        }
+    }
+}
+
+@Composable
+fun Navigation() {
+    // This Row will hold the buttons at the bottom of the screen
+    val blueColor = Color(0xFFB19CD9)
+    val greenColor = Color(0xFF4CAF50)
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize() // The Column will fill the screen
+            .background(MaterialTheme.colorScheme.background)
+    )
+    {
+
+        Row(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth() // The Row will fill the screen width
+                .background(MaterialTheme.colorScheme.tertiaryContainer) // Set the background color
+                .padding(8.dp) // Add padding around the Row
+        ) {
+            // Add buttons here
+
+            //Spacer(modifier = Modifier.height(250.dp))
+
+            Button(
+                onClick = { /* TODO: HOME */ },
+                colors = ButtonDefaults.buttonColors(containerColor = blueColor),
+                modifier = Modifier.weight(1f) // This will ensure the buttons are evenly distributed
+            ) {
+                Text("HOME")
+            }
+            Button(
+                onClick = { /* TODO: HOME */ },
+                colors = ButtonDefaults.buttonColors(containerColor = blueColor),
+                modifier = Modifier.weight(1f) // This will ensure the buttons are evenly distributed
+            ) {
+                Text("CAL")
+            }
+            Button(
+                onClick = { /* TODO: HOME */ },
+                colors = ButtonDefaults.buttonColors(containerColor = blueColor),
+                modifier = Modifier.weight(1f) // This will ensure the buttons are evenly distributed
+            ) {
+                Text("       MY ACCOUNT")
+            }
+
+            // You can add more buttons here in a similar fashion
+            // Just add them inside the Row, and they'll be placed horizontally
+        }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun GreetingPreview() {
+        Navigation()
+}

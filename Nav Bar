@@ -26,21 +26,20 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-              Navigation()
+              BottomActionBar()
         }
     }
 }
 
 @Composable
-fun Navigation() {
+fun BottomActionBar() {
     // This Row will hold the buttons at the bottom of the screen
     val blueColor = Color(0xFFB19CD9)
     val greenColor = Color(0xFF4CAF50)
-
     Box(
         modifier = Modifier
             .fillMaxSize() // The Column will fill the screen
-            .background(MaterialTheme.colorScheme.background)
+            //.background(MaterialTheme.colorScheme.background)
     )
     {
 
@@ -48,43 +47,46 @@ fun Navigation() {
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth() // The Row will fill the screen width
-                .background(MaterialTheme.colorScheme.tertiaryContainer) // Set the background color
-                .padding(8.dp) // Add padding around the Row
+                .background(MaterialTheme.colorScheme.primaryContainer) // Set the background color
+                .padding(8.dp), // Add padding around the Row
+            horizontalArrangement = Arrangement.SpaceEvenly
         ) {
             // Add buttons here
 
             //Spacer(modifier = Modifier.height(250.dp))
+            Column (horizontalAlignment = Alignment.CenterHorizontally) {
+                Icon(
+                    Icons.Filled.Home,
+                    contentDescription = "home icon",
+                    Modifier.size(50.dp),
+                    tint = Color(0xFF330072)
+                )
+                Text("Home", color = Color(0xFF330072))
+            }
+            Column (horizontalAlignment = Alignment.CenterHorizontally) {
+                Icon(
+                    Icons.Filled.DateRange,
+                    contentDescription = "calendar",
+                    Modifier.size(50.dp),
+                    tint = Color(0xFF330072)
+                )
+                Text("Calendar", color = Color(0xFF330072))
+            }
+            Column (horizontalAlignment = Alignment.CenterHorizontally) {
+                Icon(
+                    Icons.Filled.Person,
+                    contentDescription = "account",
+                    Modifier.size(50.dp),
+                    tint = Color(0xFF330072)
+                )
+                Text("Account", color = Color(0xFF330072))
+            }
 
-            Button(
-                onClick = { /* TODO: HOME */ },
-                colors = ButtonDefaults.buttonColors(containerColor = blueColor),
-                modifier = Modifier.weight(1f) // This will ensure the buttons are evenly distributed
-            ) {
-                Text("HOME")
-            }
-            Button(
-                onClick = { /* TODO: HOME */ },
-                colors = ButtonDefaults.buttonColors(containerColor = blueColor),
-                modifier = Modifier.weight(1f) // This will ensure the buttons are evenly distributed
-            ) {
-                Text("CAL")
-            }
-            Button(
-                onClick = { /* TODO: HOME */ },
-                colors = ButtonDefaults.buttonColors(containerColor = blueColor),
-                modifier = Modifier.weight(1f) // This will ensure the buttons are evenly distributed
-            ) {
-                Text("       MY ACCOUNT")
-            }
-
-            // You can add more buttons here in a similar fashion
-            // Just add them inside the Row, and they'll be placed horizontally
-        }
-    }
+        }
+    }
 }
-
 @Preview(showBackground = true)
 @Composable
 fun GreetingPreview() {
-        Navigation()
+        BottomActionBar()
 }

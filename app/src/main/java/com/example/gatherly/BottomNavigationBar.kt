@@ -18,10 +18,13 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.example.gatherly.view.CreateGroup
+import com.example.gatherly.viewmodel.GroupViewModel
+import com.example.gatherly.viewmodel.UserViewModel
 
 @Preview
 @Composable
-fun BottomNavigationBar() {
+fun BottomNavigationBar(userViewModel: UserViewModel, groupViewModel: GroupViewModel) {
     val navController = rememberNavController()
 
     Scaffold(
@@ -65,6 +68,9 @@ fun BottomNavigationBar() {
             }
             composable(Routes.Account.value){
                 Account(navController)
+            }
+            composable(Routes.CreateGroup.value) {
+                CreateGroup(navController, userViewModel, groupViewModel)
             }
         }
     }

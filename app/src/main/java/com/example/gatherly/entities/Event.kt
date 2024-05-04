@@ -16,8 +16,10 @@ data class Event(
     @PrimaryKey(autoGenerate = true)
     val eventId: Int,
     val groupId: Int,
-    val dateTime: String,
+    val title: String,
     val description: String,
     val location: String,
-    val activityType: String
+    val date: String,
+    val activityType: String,
+    val time: String,
 )

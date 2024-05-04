@@ -1,4 +1,6 @@
 package com.example.gatherly
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.BottomNavigation
 import androidx.compose.material.BottomNavigationItem
@@ -18,13 +20,16 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.example.gatherly.view.CreateEvent
 import com.example.gatherly.view.CreateGroup
+import com.example.gatherly.viewmodel.EventViewModel
 import com.example.gatherly.viewmodel.GroupViewModel
 import com.example.gatherly.viewmodel.UserViewModel
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Preview
 @Composable
-fun BottomNavigationBar(userViewModel: UserViewModel, groupViewModel: GroupViewModel) {
+fun BottomNavigationBar(eventViewModel: EventViewModel, userViewModel: UserViewModel, groupViewModel: GroupViewModel) {
     val navController = rememberNavController()
 
     Scaffold(
@@ -71,6 +76,9 @@ fun BottomNavigationBar(userViewModel: UserViewModel, groupViewModel: GroupViewM
             }
             composable(Routes.CreateGroup.value) {
                 CreateGroup(navController, userViewModel, groupViewModel)
+            }
+            composable(Routes.CreateEvent.value) {
+                CreateEvent(navController, eventViewModel)
             }
         }
     }

@@ -1,9 +1,11 @@
 package com.example.gatherly
 
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -11,9 +13,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.example.gatherly.entities.Event
 import com.example.gatherly.entities.User
 import com.example.gatherly.ui.theme.GatherlyTheme
 import com.example.gatherly.view.CreateGroup
+import com.example.gatherly.viewmodel.EventViewModel
 import com.example.gatherly.viewmodel.InviteViewModel
 import com.example.gatherly.viewmodel.GroupViewModel
 import com.example.gatherly.viewmodel.UserViewModel
@@ -23,7 +27,9 @@ class MainActivity : ComponentActivity() {
     private val userViewModel: UserViewModel by viewModels()
     private val groupViewModel: GroupViewModel by viewModels()
     private val inviteViewModel: InviteViewModel by viewModels()
+    private val eventViewModel: EventViewModel by viewModels()
 
+    @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreate(savedInstanceState: Bundle?) {
 
         super.onCreate(savedInstanceState)
@@ -50,9 +56,9 @@ class MainActivity : ComponentActivity() {
 //                    userViewModel.deleteAllUsers()
 //                    groupViewModel.deleteAllGroups()
 //                    inviteViewModel.deleteAllInvites()
-//                    users.forEach { userViewModel.insertUser(it) }
+                    users.forEach { userViewModel.insertUser(it) }
 //                    Navigation()
-                    BottomNavigationBar(userViewModel, groupViewModel)
+                    BottomNavigationBar(eventViewModel, userViewModel, groupViewModel, )
 //                    MemberListComponent(userViewModel,groupViewModel,"Create Group", false)
                 }
             }

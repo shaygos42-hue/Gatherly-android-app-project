@@ -4,5 +4,6 @@ enum class Routes(val value: String) {
     Home("Home"),
     Account("Account"),
     Calendar("Calendar"),
-    CreateGroup("CreateGroup")
+    CreateGroup("CreateGroup"),
+    CreateEvent("CreateEvent")
 }

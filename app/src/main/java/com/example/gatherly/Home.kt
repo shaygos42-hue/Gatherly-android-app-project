@@ -32,6 +32,15 @@ fun Home(navController: NavHostController) {
             ){
                 Text("Add New Group")
             }
+
+            Button(
+                onClick = {
+                    navController.navigate(Routes.CreateEvent.value)
+                },
+            ){
+                Text("Add New Event")
+            }
+
             Text(
                 text = "Home Screen",
                 style = MaterialTheme.typography.headlineMedium

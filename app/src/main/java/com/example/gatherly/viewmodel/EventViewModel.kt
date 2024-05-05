@@ -6,13 +6,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.asLiveData
 import androidx.lifecycle.viewModelScope
 import com.example.gatherly.entities.Event
-import com.example.gatherly.entities.Group
-import com.example.gatherly.entities.Invite
-import com.example.gatherly.entities.User
 import com.example.gatherly.repository.EventRepository
-import com.example.gatherly.repository.GroupRepository
-import com.example.gatherly.repository.InviteRepository
-import com.example.gatherly.repository.UserRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -23,6 +17,10 @@ class EventViewModel(application: Application): AndroidViewModel(application) {
     }
 
     val allEvents: LiveData<List<Event>> = eventRepository.allEvents.asLiveData()
+
+    fun getAllEvents(event: List<Event>) = viewModelScope.launch(Dispatchers.IO) {
+        eventRepository.allEvents
+    }
     fun insertEvent(event: Event) = viewModelScope.launch(Dispatchers.IO) {
         eventRepository.insert(event)
     }

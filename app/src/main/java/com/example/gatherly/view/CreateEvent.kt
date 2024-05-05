@@ -119,7 +119,7 @@ fun CreateEvent(navController: NavController, eventViewModel: EventViewModel) {
                 eventViewModel.insertEvent(event)
                 Toast.makeText(context, "Event: " + event.title + " created", Toast.LENGTH_SHORT)
                     .show()
-                //navController.navigate(Routes.Home.value)
+                navController.navigate(Routes.Home.value)
             }
 
             LazyColumn(

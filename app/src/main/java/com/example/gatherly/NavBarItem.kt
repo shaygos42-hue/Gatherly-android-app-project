@@ -20,9 +20,9 @@ data class NavBarItem(
                 route = Routes.Home.value
             ),
             NavBarItem(
-                label = "Calendar",
+                label = "Events",
                 icon = Icons.Filled.DateRange,
-                route = Routes.Calendar.value
+                route = Routes.EventListPage.value
             ),
             NavBarItem(
                 label = "Account",

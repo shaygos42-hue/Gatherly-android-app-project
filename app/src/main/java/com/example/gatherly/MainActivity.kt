@@ -17,6 +17,7 @@ import com.example.gatherly.entities.Event
 import com.example.gatherly.entities.User
 import com.example.gatherly.ui.theme.GatherlyTheme
 import com.example.gatherly.view.CreateGroup
+//import com.example.gatherly.view.DisplayEvents
 import com.example.gatherly.viewmodel.EventViewModel
 import com.example.gatherly.viewmodel.InviteViewModel
 import com.example.gatherly.viewmodel.GroupViewModel

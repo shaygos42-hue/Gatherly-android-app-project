@@ -4,8 +4,6 @@ import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.BottomNavigation
 import androidx.compose.material.BottomNavigationItem
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Home
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -22,6 +20,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.gatherly.view.CreateEvent
 import com.example.gatherly.view.CreateGroup
+import com.example.gatherly.view.EventListPage
 import com.example.gatherly.viewmodel.EventViewModel
 import com.example.gatherly.viewmodel.GroupViewModel
 import com.example.gatherly.viewmodel.UserViewModel
@@ -68,8 +67,8 @@ fun BottomNavigationBar(eventViewModel: EventViewModel, userViewModel: UserViewM
             composable(Routes.Home.value) {
                 Home(navController)
             }
-            composable(Routes.Calendar.value) {
-                Calendar(navController)
+            composable(Routes.EventListPage.value) {
+                EventListPage(navController, eventViewModel)
             }
             composable(Routes.Account.value){
                 Account(navController)
@@ -82,5 +81,4 @@ fun BottomNavigationBar(eventViewModel: EventViewModel, userViewModel: UserViewM
             }
         }
     }
-
 }

@@ -27,7 +27,7 @@ interface GroupDAO {
     suspend fun deleteAllGroups()
 
     @Query("SELECT * FROM groups WHERE groupId IN (SELECT groupId FROM invites WHERE userId = :userId AND status = 1)")
-    fun getUserGroups(userId: Int): List<Group>
+    fun getUserGroups(userId: Int): List<Group> //gets all user's groups
 
     @Query("""
         SELECT u.firstName
@@ -35,5 +35,5 @@ interface GroupDAO {
         INNER JOIN invites AS i ON u.userId = i.userId
         WHERE i.groupId = :groupId AND i.status = 1
     """)
-    fun getUsersInGroup(groupId: Int): List<String>
+    fun getUsersInGroup(groupId: Int): List<String> //gets members of a group
 }

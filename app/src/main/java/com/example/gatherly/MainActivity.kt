@@ -59,7 +59,8 @@ class MainActivity : ComponentActivity() {
 //                    inviteViewModel.deleteAllInvites()
                     users.forEach { userViewModel.insertUser(it) }
 //                    Navigation()
-                    BottomNavigationBar(eventViewModel, userViewModel, groupViewModel, )
+                    val userId = users.firstOrNull()?.userId ?: 1
+                    BottomNavigationBar(eventViewModel, userViewModel, groupViewModel, userId = 1 )
 //                    MemberListComponent(userViewModel,groupViewModel,"Create Group", false)
                 }
             }

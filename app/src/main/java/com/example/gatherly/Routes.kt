@@ -1,7 +1,7 @@
 package com.example.gatherly
 
 enum class Routes(val value: String) {
-    Home("Home"),
+    GroupListPage("GroupListPage"),
     Account("Account"),
     EventListPage("EventListPage"),
     CreateGroup("CreateGroup"),

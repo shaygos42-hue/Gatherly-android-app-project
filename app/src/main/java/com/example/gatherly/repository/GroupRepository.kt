@@ -10,6 +10,14 @@ class GroupRepository (application: Application) {
     private var groupDao: GroupDAO = AppDatabase.getDatabase(application).groupDAO()
     val allGroups: Flow<List<Group>> = groupDao.getAllGroups()
 
+    fun getUserGroups(userId: Int): List<Group> {
+        return groupDao.getUserGroups(userId)
+    }
+
+    fun getUsersInGroup(groupId: Int): List<String> {
+        return groupDao.getUsersInGroup(groupId)
+    }
+
     suspend fun insert(group: Group): Long {
         return groupDao.insertGroup(group)
     }

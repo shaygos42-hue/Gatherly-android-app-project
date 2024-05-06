@@ -86,7 +86,7 @@ fun MemberList(navController: NavController, userViewModel: UserViewModel, group
             onClick = {
                 groupViewModel.insertGroup(group, selectedUsers)
                 Toast.makeText(context, "Group " + group.groupName + " created", Toast.LENGTH_SHORT).show()
-                navController.navigate(Routes.Home.value)
+                navController.navigate(Routes.GroupListPage.value)
             },
         ){
             Text("Create Group")

@@ -17,7 +17,7 @@ data class NavBarItem(
             NavBarItem(
                 label = "Home",
                 icon = Icons.Filled.Home,
-                route = Routes.Home.value
+                route = Routes.GroupListPage.value
             ),
             NavBarItem(
                 label = "Events",

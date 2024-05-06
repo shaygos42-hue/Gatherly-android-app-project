@@ -103,6 +103,7 @@ fun CreateEvent(navController: NavController, eventViewModel: EventViewModel) {
             }
 
             fun onCancelClicked() {
+                    navController.navigate(Routes.GroupListPage.value)
             }
 
             fun onConfirmClicked() {
@@ -119,7 +120,7 @@ fun CreateEvent(navController: NavController, eventViewModel: EventViewModel) {
                 eventViewModel.insertEvent(event)
                 Toast.makeText(context, "Event: " + event.title + " created", Toast.LENGTH_SHORT)
                     .show()
-                navController.navigate(Routes.Home.value)
+                navController.navigate(Routes.GroupListPage.value)
             }
 
             LazyColumn(

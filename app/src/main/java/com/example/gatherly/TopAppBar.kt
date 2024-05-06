@@ -11,7 +11,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.sp
 //noinspection UsingMaterialAndMaterial3Libraries
-import androidx.compose.material.Text
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -229,7 +228,7 @@ fun CreateEventTopBar(content: @Composable (PaddingValues) -> Unit) {
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun GroupPageTopBar(content: @Composable (PaddingValues) -> Unit) {
+fun EventListTopBar(content: @Composable (PaddingValues) -> Unit) {
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(rememberTopAppBarState())
 
     Scaffold(
@@ -250,6 +249,49 @@ fun GroupPageTopBar(content: @Composable (PaddingValues) -> Unit) {
                         )
                     }
                 },
+                actions = {
+                    IconButton(onClick = { /**/ }) {
+                        Icon(
+                            imageVector = Icons.Filled.Notifications,
+                            contentDescription = "Icon for Notif Button"
+                        )
+                    }
+                },
+                scrollBehavior = scrollBehavior
+            )
+        },
+        content = { innerPadding ->
+            Box(modifier = Modifier.padding(top = 20.dp)) {  // Additional top padding to content
+                content(innerPadding)
+            }
+        }
+    )
+}
+
+@SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun GroupListPageTopBar(content: @Composable (PaddingValues) -> Unit) {
+    val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(rememberTopAppBarState())
+
+    Scaffold(
+        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+        topBar = {
+            CenterAlignedTopAppBar(
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.primaryContainer,
+                    titleContentColor = MaterialTheme.colorScheme.primary,
+                ),
+                title = { Text(text = "Home", style = TextStyle(fontSize = 25.sp, fontFamily = FontFamily.Serif)) },
+
+//                navigationIcon = {
+//                    IconButton(onClick = { /**/ }) {
+//                        Icon(
+//                            imageVector = Icons.Filled.ArrowBack,
+//                            contentDescription = "Icon for Back Button"
+//                        )
+//                    }
+//                },
                 actions = {
                     IconButton(onClick = { /**/ }) {
                         Icon(

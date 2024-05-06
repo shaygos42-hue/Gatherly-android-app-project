@@ -2,8 +2,8 @@ package com.example.gatherly
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.BottomNavigation
-import androidx.compose.material.BottomNavigationItem
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -21,6 +21,7 @@ import androidx.navigation.compose.rememberNavController
 import com.example.gatherly.view.CreateEvent
 import com.example.gatherly.view.CreateGroup
 import com.example.gatherly.view.EventListPage
+import com.example.gatherly.view.GroupListPage
 import com.example.gatherly.viewmodel.EventViewModel
 import com.example.gatherly.viewmodel.GroupViewModel
 import com.example.gatherly.viewmodel.UserViewModel
@@ -28,17 +29,19 @@ import com.example.gatherly.viewmodel.UserViewModel
 @RequiresApi(Build.VERSION_CODES.O)
 @Preview
 @Composable
-fun BottomNavigationBar(eventViewModel: EventViewModel, userViewModel: UserViewModel, groupViewModel: GroupViewModel) {
+fun BottomNavigationBar(eventViewModel: EventViewModel, userViewModel: UserViewModel, groupViewModel: GroupViewModel, userId: Int) {
     val navController = rememberNavController()
 
     Scaffold(
         bottomBar = {
-            BottomNavigation(backgroundColor = Color.LightGray) {
+            NavigationBar(
+                containerColor = Color.LightGray
+            ) {
                 val navBackStackEntry by navController.currentBackStackEntryAsState()
                 val currentDestination = navBackStackEntry?.destination
 
                 NavBarItem().NavBarItems().forEach { navItem ->
-                    BottomNavigationItem(
+                    NavigationBarItem(
                         icon = { Icon(navItem.icon, contentDescription = null) },
                         label = { Text(text = navItem.label) },
                         selected = currentDestination?.hierarchy?.any {
@@ -61,11 +64,11 @@ fun BottomNavigationBar(eventViewModel: EventViewModel, userViewModel: UserViewM
         paddingValues ->
         NavHost(
             navController,
-            startDestination = Routes.Home.value,
+            startDestination = Routes.GroupListPage.value,
             Modifier.padding(paddingValues)
         ) {
-            composable(Routes.Home.value) {
-                Home(navController)
+            composable(Routes.GroupListPage.value) {
+                GroupListPage(navController, groupViewModel, userId = userId)
             }
             composable(Routes.EventListPage.value) {
                 EventListPage(navController, eventViewModel)

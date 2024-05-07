@@ -68,7 +68,7 @@ fun GroupListPage(navController: NavController, groupViewModel: GroupViewModel, 
                     Text(text = "Create Group", color = Color.White)
                 }
                 Button(
-                    onClick = { /* Navigate to Invites Screen */ },
+                    onClick = { navController.navigate(Routes.InvitePage.value)},
                     modifier = Modifier.weight(1f),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = Color(0xff00538C),
@@ -98,7 +98,7 @@ fun GroupListPage(navController: NavController, groupViewModel: GroupViewModel, 
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 items(userGroups) { group ->
-                    GroupListItem(group, groupViewModel)
+                    GroupListItem(navController, group, groupViewModel)
                 }
             }
         }
@@ -106,14 +106,14 @@ fun GroupListPage(navController: NavController, groupViewModel: GroupViewModel, 
 }
 
 @Composable
-fun GroupListItem(group: Group, groupViewModel: GroupViewModel) {
+fun GroupListItem(navController: NavController, group: Group, groupViewModel: GroupViewModel) {
     val usersInGroup by groupViewModel.getUsersInGroup(group.groupId).observeAsState(emptyList())
 
     Card(
         shape = RoundedCornerShape(8.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .clickable { /* Handle click on GroupItem */ }
+            .clickable { navController.navigate(Routes.ViewGroup.value) }
             .padding(1.dp)
             .padding(horizontal = 10.dp)
     ) {

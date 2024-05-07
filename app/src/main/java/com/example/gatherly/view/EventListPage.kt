@@ -59,7 +59,7 @@ fun EventListPage(navController: NavController, eventViewModel: EventViewModel) 
                     )
                 }
             }
-
+            Text("You have " + events.size + " upcoming events.")
             Button(
                 modifier = Modifier.padding(bottom = 8.dp),
                 onClick = {

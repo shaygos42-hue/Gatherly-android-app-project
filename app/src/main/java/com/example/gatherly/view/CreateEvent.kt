@@ -103,7 +103,7 @@ fun CreateEvent(navController: NavController, eventViewModel: EventViewModel) {
             }
 
             fun onCancelClicked() {
-                    navController.navigate(Routes.GroupListPage.value)
+                    navController.navigate(Routes.ViewGroup.value)
             }
 
             fun onConfirmClicked() {

@@ -25,7 +25,6 @@ import com.example.gatherly.viewmodel.GroupViewModel
 import com.example.gatherly.viewmodel.UserViewModel
 
 
-@SuppressLint("Range")
 @Composable
 fun CreateGroup(navController: NavController, userViewModel: UserViewModel, groupViewModel: GroupViewModel) {
     Column(

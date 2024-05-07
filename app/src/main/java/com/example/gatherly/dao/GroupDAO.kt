@@ -14,6 +14,9 @@ interface GroupDAO {
     @Query("SELECT * FROM groups")
     fun getAllGroups(): Flow<List<Group>>
 
+    @Query("SELECT * FROM groups WHERE groupId = :groupId")
+    fun getGroupById(groupId: Int): Flow<Group>
+
     @Insert
     suspend fun insertGroup(group: Group): Long
 

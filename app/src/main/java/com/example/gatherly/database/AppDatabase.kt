@@ -24,7 +24,7 @@ import com.example.gatherly.utils.Converters
 @Database(entities = [User::class, Group::class, Invite::class, BlockedDate::class,
                      Calendar::class, Event::class, EventCalendar::class, Poll::class,
                      PollAnswer::class],
-    version = 4,
+    version = 1,
     exportSchema = false)
 abstract class AppDatabase: RoomDatabase() {
     abstract fun userDAO(): UserDAO

@@ -22,5 +22,5 @@ data class Invite (
     val inviteId: Int,
     val userId: Int,
     val groupId: Int,
-    val status: Boolean
+    var status: Boolean
 )

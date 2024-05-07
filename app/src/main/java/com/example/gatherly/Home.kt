@@ -16,7 +16,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.example.gatherly.entities.Group
 
-@Preview(showBackground = true)
+
 @Composable
 fun Home(navController: NavHostController) {
     Box(modifier = Modifier.fillMaxSize(),

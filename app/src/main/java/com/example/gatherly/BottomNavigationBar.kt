@@ -23,13 +23,19 @@ import com.example.gatherly.view.CreateGroup
 import com.example.gatherly.view.EventListPage
 import com.example.gatherly.view.GroupListPage
 import com.example.gatherly.viewmodel.EventViewModel
+import com.example.gatherly.entities.Group
+import com.example.gatherly.view.CreateGroup
+import com.example.gatherly.view.EditGroup
+import com.example.gatherly.view.InvitePage
+import com.example.gatherly.view.ViewGroup
 import com.example.gatherly.viewmodel.GroupViewModel
+import com.example.gatherly.viewmodel.InviteViewModel
 import com.example.gatherly.viewmodel.UserViewModel
 
 @RequiresApi(Build.VERSION_CODES.O)
-@Preview
+
 @Composable
-fun BottomNavigationBar(eventViewModel: EventViewModel, userViewModel: UserViewModel, groupViewModel: GroupViewModel, userId: Int) {
+fun BottomNavigationBar(eventViewModel: EventViewModel, userViewModel: UserViewModel, groupViewModel: GroupViewModel, inviteViewModel: InviteViewModel, userId: Int) {
     val navController = rememberNavController()
 
     Scaffold(
@@ -78,9 +84,17 @@ fun BottomNavigationBar(eventViewModel: EventViewModel, userViewModel: UserViewM
             }
             composable(Routes.CreateGroup.value) {
                 CreateGroup(navController, userViewModel, groupViewModel)
+//                EditGroup(navController, userViewModel, groupViewModel, 1)
+            }
+            composable(Routes.ViewGroup.value) {
+                val group = Group(2, "Group test", "", "")
+                ViewGroup(navController, eventViewModel, group, userId)
             }
             composable(Routes.CreateEvent.value) {
                 CreateEvent(navController, eventViewModel)
+            }
+            composable(Routes.InvitePage.value) {
+                InvitePage(navController, inviteViewModel, userId)
             }
         }
     }

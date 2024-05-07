@@ -54,13 +54,118 @@ class MainActivity : ComponentActivity() {
                         User(firstName = "James", lastName = "Davis", dateOfBirth = "1980-12-05", emailAddress = "james.davis@example.com"),
                         User(firstName = "Sophia", lastName = "Taylor", dateOfBirth = "1987-06-22", emailAddress = "sophia.taylor@example.com")
                     )
+
+//                    val events = listOf(
+//                        Event(
+//                            eventId = 1,
+//                            groupId = 1,
+//                            title = "Annual Charity Marathon",
+//                            date = "2024-06-01",
+//                            time = "08:00",
+//                            description = "A charity marathon to raise funds for local hospitals.",
+//                            location = "City Park",
+//                            activityType = "Marathon"
+//                        ),
+//                        Event(
+//                            eventId = 2,
+//                            groupId = 2,
+//                            title = "Tech Expo 2024",
+//                            date = "2024-06-15",
+//                            time = "10:00",
+//                            description = "A technology exposition showcasing the latest tech innovations.",
+//                            location = "Convention Center",
+//                            activityType = "Exposition"
+//                        ),
+//                        Event(
+//                            eventId = 3,
+//                            groupId = 1,
+//                            title = "Community Cleanup Drive",
+//                            date = "2024-07-10",
+//                            time = "09:00",
+//                            description = "A volunteer event to clean up the local community.",
+//                            location = "Main Street",
+//                            activityType = "Volunteer"
+//                        ),
+//                        Event(
+//                            eventId = 4,
+//                            groupId = 3,
+//                            title = "Music Festival 2024",
+//                            date = "2024-08-22",
+//                            time = "14:00",
+//                            description = "A summer music festival featuring top bands and artists.",
+//                            location = "Open Air Amphitheater",
+//                            activityType = "Festival"
+//                        ),
+//                        Event(
+//                            eventId = 5,
+//                            groupId = 2,
+//                            title = "Startup Pitch Day",
+//                            date = "2024-09-05",
+//                            time = "09:30",
+//                            description = "A day where startups pitch their innovative ideas to investors.",
+//                            location = "Business Incubator Hub",
+//                            activityType = "Pitch"
+//                        ),
+//                        Event(
+//                            eventId = 6,
+//                            groupId = 1,
+//                            title = "Local Food Fair",
+//                            date = "2024-09-25",
+//                            time = "11:00",
+//                            description = "A fair celebrating the best local food and cuisine.",
+//                            location = "Town Square",
+//                            activityType = "Fair"
+//                        ),
+//                        Event(
+//                            eventId = 7,
+//                            groupId = 4,
+//                            title = "Art and Craft Exhibition",
+//                            date = "2024-10-12",
+//                            time = "12:00",
+//                            description = "An exhibition showcasing local artists and their crafts.",
+//                            location = "Gallery Hall",
+//                            activityType = "Exhibition"
+//                        ),
+//                        Event(
+//                            eventId = 8,
+//                            groupId = 3,
+//                            title = "Autumn Hiking Trip",
+//                            date = "2024-10-18",
+//                            time = "07:30",
+//                            description = "A guided hiking trip through the scenic autumn forest.",
+//                            location = "Mountain Base Camp",
+//                            activityType = "Hiking"
+//                        ),
+//                        Event(
+//                            eventId = 9,
+//                            groupId = 4,
+//                            title = "Holiday Gift Market",
+//                            date = "2024-11-30",
+//                            time = "10:00",
+//                            description = "A market where vendors sell unique holiday gifts.",
+//                            location = "Marketplace Hall",
+//                            activityType = "Market"
+//                        ),
+//                        Event(
+//                            eventId = 10,
+//                            groupId = 5,
+//                            title = "New Year's Eve Gala",
+//                            date = "2024-12-31",
+//                            time = "20:00",
+//                            description = "A grand gala to celebrate New Year's Eve.",
+//                            location = "Grand Ballroom",
+//                            activityType = "Gala"
+//                        )
+//                    )
 //                    userViewModel.deleteAllUsers()
 //                    groupViewModel.deleteAllGroups()
 //                    inviteViewModel.deleteAllInvites()
-                    users.forEach { userViewModel.insertUser(it) }
+
+//                    users.forEach { userViewModel.insertUser(it) }
+
 //                    Navigation()
                     val userId = users.firstOrNull()?.userId ?: 1
-                    BottomNavigationBar(eventViewModel, userViewModel, groupViewModel, userId = 1 )
+                    BottomNavigationBar(eventViewModel, userViewModel, groupViewModel, inviteViewModel, userId = 1 )
 //                    MemberListComponent(userViewModel,groupViewModel,"Create Group", false)
                 }
             }

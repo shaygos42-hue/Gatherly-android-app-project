@@ -15,6 +15,10 @@ class EventRepository (application: Application) {
         return eventDao.getEventsByGroupIdUserId(groupId, userId)
     }
 
+    fun getGroupEventsOfUser(userId: Int): Flow<List<Event>> {
+        return eventDao.getGroupEventsOfUser(userId)
+    }
+
     suspend fun insert(event: Event): Long {
         return eventDao.insertEvent(event)
     }

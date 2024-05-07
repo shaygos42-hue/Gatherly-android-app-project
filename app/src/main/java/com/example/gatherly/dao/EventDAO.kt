@@ -21,6 +21,14 @@ interface EventDAO {
     """)
     fun getEventsByGroupIdUserId(groupId: Int, userId: Int): List<Event>
 
+    @Query("""
+        SELECT e.*
+        FROM events e
+        JOIN invites i ON e.groupId = i.groupId
+        WHERE i.userId = :userId AND i.status = 1
+    """)
+    fun getGroupEventsOfUser(userId: Int): Flow<List<Event>>
+
     @Insert
     suspend fun insertEvent(event: Event): Long
 

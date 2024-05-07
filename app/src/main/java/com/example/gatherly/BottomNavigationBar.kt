@@ -77,7 +77,7 @@ fun BottomNavigationBar(eventViewModel: EventViewModel, userViewModel: UserViewM
                 GroupListPage(navController, groupViewModel, userId = userId)
             }
             composable(Routes.EventListPage.value) {
-                EventListPage(navController, eventViewModel)
+                EventListPage(navController, eventViewModel, userId)
             }
             composable(Routes.Account.value){
                 Account(navController)

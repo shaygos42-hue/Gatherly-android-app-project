@@ -32,11 +32,11 @@ import com.example.gatherly.viewmodel.EventViewModel
 
 
 @Composable
-fun EventListPage(navController: NavController, eventViewModel: EventViewModel) {
+fun EventListPage(navController: NavController, eventViewModel: EventViewModel, userId: Int) {
 
     EventListTopBar { innerPadding ->
 
-        val events by eventViewModel.allEvents.observeAsState(emptyList())
+        val groupEvents by eventViewModel.getGroupEventsOfUser(userId).observeAsState(emptyList())
 
         Column(
             modifier = Modifier
@@ -53,21 +53,21 @@ fun EventListPage(navController: NavController, eventViewModel: EventViewModel) 
                     .background(Color(0xffffffff))
                     .weight(weight = 1f, fill = false)
             ) {
-                items(events) { event ->
+                items(groupEvents) { event ->
                     EventComponents(
                         event = event,
                     )
                 }
             }
-            Text("You have " + events.size + " upcoming events.")
+            Text("You have " + groupEvents.size + " upcoming events.")
             Button(
                 modifier = Modifier.padding(bottom = 8.dp),
                 onClick = {
-                    eventViewModel.getAllEvents(events)
+                    eventViewModel.getGroupEventsOfUser(userId)
                     Toast.makeText(context, "Page refreshed", Toast.LENGTH_SHORT).show()
                     navController.navigate(Routes.EventListPage.value)
                 },
-            ) { 
+            ) {
                 Text("Refresh Event List")
             }
         }

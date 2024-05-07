@@ -28,6 +28,11 @@ class EventViewModel(application: Application): AndroidViewModel(application) {
             eventsByGroupIdUserId.postValue(events)
         }
     }
+
+    fun getGroupEventsOfUser(userId: Int): LiveData<List<Event>> {
+        return eventRepository.getGroupEventsOfUser(userId).asLiveData()
+    }
+
     fun insertEvent(event: Event) = viewModelScope.launch(Dispatchers.IO) {
         eventRepository.insert(event)
     }

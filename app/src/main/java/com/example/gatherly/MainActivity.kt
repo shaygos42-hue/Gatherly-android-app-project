@@ -161,7 +161,7 @@ class MainActivity : ComponentActivity() {
 //                    groupViewModel.deleteAllGroups()
 //                    inviteViewModel.deleteAllInvites()
 
-//                    users.forEach { userViewModel.insertUser(it) }
+                        //users.forEach { userViewModel.insertUser(it) }
 
 //                    Navigation()
                     val userId = users.firstOrNull()?.userId ?: 1

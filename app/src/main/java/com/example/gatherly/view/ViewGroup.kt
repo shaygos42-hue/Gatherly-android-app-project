@@ -3,6 +3,7 @@ package com.example.gatherly.view
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -23,7 +24,7 @@ import com.example.gatherly.entities.Group
 import com.example.gatherly.viewmodel.EventViewModel
 
 @Composable
-fun ViewGroup(navController: NavController, eventViewModel: EventViewModel, group: Group, userId: Int) {
+fun ViewGroup(navController: NavController, eventViewModel: EventViewModel, groupId: Int, userId: Int) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -32,22 +33,35 @@ fun ViewGroup(navController: NavController, eventViewModel: EventViewModel, grou
     ) {
         val events by eventViewModel.eventsByGroupIdUserId.observeAsState(emptyList())
 
-        LaunchedEffect(group.groupId, userId) {
-            eventViewModel.getEventsByGroupIdUserId(group.groupId, userId)
+        LaunchedEffect(groupId, userId) {
+            eventViewModel.getEventsByGroupIdUserId(groupId, userId)
         }
 
         Button(onClick = { navController.navigate(Routes.GroupListPage.value) }) {
             Text(text = "Back")
         }
         Text("Group Events", style = MaterialTheme.typography.headlineSmall)
-        LazyColumn() {
-            items(events) { event ->
-                EventComponents(event)
+        if (events.isEmpty()) {
+            Column(
+                modifier = Modifier
+                .fillMaxWidth()
+                .padding(40.dp), // TODO: change
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text("This group has no events.")
+            }
+
+        } else {
+            LazyColumn() {
+                items(events) { event ->
+                    EventComponents(event)
+                }
             }
         }
+
         Row(modifier = Modifier.padding(top = 6.dp)) {
             Button(onClick = {
-                navController.navigate(Routes.CreateEvent.value)
+                navController.navigate(Routes.CreateEvent.value+"/${groupId}")
             }) {
                 Text("Add Event")
             }

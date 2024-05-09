@@ -11,7 +11,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
@@ -23,14 +22,12 @@ import com.example.gatherly.view.CreateGroup
 import com.example.gatherly.view.EventListPage
 import com.example.gatherly.view.GroupListPage
 import com.example.gatherly.viewmodel.EventViewModel
-import com.example.gatherly.entities.Group
-import com.example.gatherly.view.CreateGroup
-import com.example.gatherly.view.EditGroup
 import com.example.gatherly.view.InvitePage
 import com.example.gatherly.view.ViewGroup
 import com.example.gatherly.viewmodel.GroupViewModel
 import com.example.gatherly.viewmodel.InviteViewModel
 import com.example.gatherly.viewmodel.UserViewModel
+
 
 @RequiresApi(Build.VERSION_CODES.O)
 
@@ -86,12 +83,15 @@ fun BottomNavigationBar(eventViewModel: EventViewModel, userViewModel: UserViewM
                 CreateGroup(navController, userViewModel, groupViewModel)
 //                EditGroup(navController, userViewModel, groupViewModel, 1)
             }
-            composable(Routes.ViewGroup.value) {
-                val group = Group(2, "Group test", "", "")
-                ViewGroup(navController, eventViewModel, group, userId)
+            composable(Routes.ViewGroup.value+"/{groupId}") { backStackEntry ->
+                val groupIdString = backStackEntry.arguments?.getString("groupId")
+                val groupId = groupIdString!!.toInt()
+                ViewGroup(navController, eventViewModel, groupId, userId)
             }
-            composable(Routes.CreateEvent.value) {
-                CreateEvent(navController, eventViewModel)
+            composable(Routes.CreateEvent.value+"/{groupId}") {backStackEntry ->
+                val groupIdString = backStackEntry.arguments?.getString("groupId")
+                val groupId = groupIdString!!.toInt()
+                CreateEvent(navController, eventViewModel, groupId)
             }
             composable(Routes.InvitePage.value) {
                 InvitePage(navController, inviteViewModel, userId)

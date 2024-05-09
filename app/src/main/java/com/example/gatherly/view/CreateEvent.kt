@@ -58,7 +58,7 @@ import java.util.Locale
 @RequiresApi(Build.VERSION_CODES.O)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CreateEvent(navController: NavController, eventViewModel: EventViewModel) {
+fun CreateEvent(navController: NavController, eventViewModel: EventViewModel, groupId: Int) {
     CreateEventTopBar { innerPadding ->
         Box(modifier = Modifier.padding(innerPadding)) {
             var eventTitle by remember { mutableStateOf("") }
@@ -103,13 +103,13 @@ fun CreateEvent(navController: NavController, eventViewModel: EventViewModel) {
             }
 
             fun onCancelClicked() {
-                    navController.navigate(Routes.ViewGroup.value)
+                navController.navigate(Routes.ViewGroup.value+"/${groupId}")
             }
 
             fun onConfirmClicked() {
                 val event = Event(
                     0,
-                    1,
+                    groupId,
                     eventTitle,
                     eventDescription,
                     eventLocation,

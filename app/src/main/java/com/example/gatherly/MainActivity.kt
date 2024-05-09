@@ -164,7 +164,7 @@ class MainActivity : ComponentActivity() {
                         //users.forEach { userViewModel.insertUser(it) }
 
 //                    Navigation()
-                    val userId = users.firstOrNull()?.userId ?: 1
+                    val userId = users.firstOrNull()?.userId ?: 1 // TODO: Change
                     BottomNavigationBar(eventViewModel, userViewModel, groupViewModel, inviteViewModel, userId = 1 )
 //                    MemberListComponent(userViewModel,groupViewModel,"Create Group", false)
                 }

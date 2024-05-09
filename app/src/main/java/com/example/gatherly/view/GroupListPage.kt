@@ -113,13 +113,13 @@ fun GroupListItem(navController: NavController, group: Group, groupViewModel: Gr
         shape = RoundedCornerShape(8.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .clickable { navController.navigate(Routes.ViewGroup.value) }
+            .clickable { navController.navigate(Routes.ViewGroup.value+"/${group.groupId}") }
             .padding(1.dp)
             .padding(horizontal = 10.dp)
     ) {
         Box(
             modifier = Modifier
-                .background(Color(0xffE1EBEE))
+                .background(Color(group.color.toLong(16).toInt()))
                 .fillMaxWidth()
         ) {
             Column(

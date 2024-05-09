@@ -23,6 +23,7 @@ import com.example.gatherly.view.EventListPage
 import com.example.gatherly.view.GroupListPage
 import com.example.gatherly.viewmodel.EventViewModel
 import com.example.gatherly.view.InvitePage
+import com.example.gatherly.view.MapScreen
 import com.example.gatherly.view.ViewGroup
 import com.example.gatherly.viewmodel.GroupViewModel
 import com.example.gatherly.viewmodel.InviteViewModel
@@ -95,6 +96,9 @@ fun BottomNavigationBar(eventViewModel: EventViewModel, userViewModel: UserViewM
             }
             composable(Routes.InvitePage.value) {
                 InvitePage(navController, inviteViewModel, userId)
+            }
+            composable(Routes.MapBoxPage.value) {
+                MapScreen(navController)
             }
         }
     }

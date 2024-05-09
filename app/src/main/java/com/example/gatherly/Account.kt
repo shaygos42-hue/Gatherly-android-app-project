@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,6 +27,10 @@ fun Account(navController: NavHostController) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+
+            Button(onClick = {navController.navigate(Routes.MapBoxPage.value)}) {
+                Text(text = "Live Location")
+            }
             Text(
                 text = "Profile Page",
                 style = MaterialTheme.typography.headlineMedium

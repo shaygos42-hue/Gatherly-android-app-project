@@ -8,5 +8,6 @@ enum class Routes(val value: String) {
     CreateEvent("CreateEvent"),
     Calendar("Calendar"),
     ViewGroup("ViewGroup"),
-    InvitePage("InvitePage")
+    InvitePage("InvitePage"),
+    MapBoxPage("MapBoxPage")
 }

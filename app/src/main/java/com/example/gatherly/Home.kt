@@ -15,7 +15,7 @@ import androidx.navigation.NavHostController
 
 @Preview(showBackground = true)
 @Composable
-fun Home(navController: NavHostController) {
+fun HomeScreen(navController: NavHostController) {
     Box(modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {

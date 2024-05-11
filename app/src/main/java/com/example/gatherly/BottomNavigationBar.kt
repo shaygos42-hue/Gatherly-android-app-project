@@ -58,7 +58,7 @@ fun BottomNavigationBar() {
             Modifier.padding(paddingValues)
         ) {
             composable(Routes.Home.value) {
-                Home(navController)
+                HomeScreen(navController)
             }
             composable(Routes.Calendar.value) {
                 Calendar(navController)

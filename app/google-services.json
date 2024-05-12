@@ -1,0 +1,38 @@
+{
+  "project_info": {
+    "project_number": "734320534219",
+    "project_id": "gatherly",
+    "storage_bucket": "gatherly.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:734320534219:android:e3b389f029e89d6f7b714e",
+        "android_client_info": {
+          "package_name": "com.example.gatherly"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "734320534219-0nlott8rehev05hd7uofiid0d1unggnl.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.gatherly",
+            "certificate_hash": "f9f53bf9cbd08d1aff268e65e61cd39f42fa7284"
+          }
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAZGjMhOH5R4lp6I6fDHb-kVHqimflDOq4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -330,7 +330,7 @@ fun MapBoxPageTopBar(navController: NavController, content: @Composable (Padding
                 title = { Text(text = "Live Location", style = TextStyle(fontSize = 25.sp, fontFamily = FontFamily.Serif)) },
 
                 navigationIcon = {
-                    IconButton(onClick = {navController.navigate(Routes.GroupListPage.value)}) {
+                    IconButton(onClick = {navController.navigate(Routes.Account.value)}) {
                         Icon(
                             imageVector = Icons.Filled.ArrowBack,
                             contentDescription = "Icon for Back Button"

@@ -10,3 +10,4 @@ data class UserData(
     val password: String // Added to store password, handle with care
 
 )
+

@@ -1,7 +1,11 @@
 package com.example.gatherly
 
-enum class Routes(val value: String) {
-    Home("Home"),
-    Account("Account"),
-    Calendar("Calendar")
+
+sealed class Routes(val route: String) {
+    object HomePage : Routes("HomePage")
+    object Account : Routes("Account")
+    object YourGroupsPage : Routes("YourGroupsPage")
+    // object Calendar: Routes("Calendar")
+    object Calendar : Routes("Calender")
+    // object Calendar: Routes("Calendar")
 }

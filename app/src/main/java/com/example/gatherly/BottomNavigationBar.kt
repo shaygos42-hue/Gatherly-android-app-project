@@ -54,16 +54,16 @@ fun BottomNavigationBar() {
         paddingValues ->
         NavHost(
             navController,
-            startDestination = Routes.Home.value,
+            startDestination = Routes.HomePage.route,
             Modifier.padding(paddingValues)
         ) {
-            composable(Routes.Home.value) {
+            composable(Routes.HomePage.route) {
                 HomeScreen(navController)
             }
-            composable(Routes.Calendar.value) {
-                Calendar(navController)
-            }
-            composable(Routes.Account.value){
+            //composable(Routes.Calendar.value) {
+                //Calendar(navController)
+            //}
+            composable(Routes.Account.route){
                 Account(navController)
             }
         }

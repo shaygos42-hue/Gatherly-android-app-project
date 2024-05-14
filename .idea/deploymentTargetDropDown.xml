@@ -2,6 +2,21 @@
 <project version="4">
   <component name="deploymentTargetDropDown">
     <value>
+      <entry key="BottomNavigationBar">
+        <State />
+      </entry>
+      <entry key="HomeScreen">
+        <State />
+      </entry>
+      <entry key="PreviewAccount">
+        <State />
+      </entry>
+      <entry key="PreviewOpening">
+        <State />
+      </entry>
+      <entry key="PreviewYourGroupsPage">
+        <State />
+      </entry>
       <entry key="app">
         <State />
       </entry>

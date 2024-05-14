@@ -1,3 +1,5 @@
+package com.example.gatherly
+
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.Button

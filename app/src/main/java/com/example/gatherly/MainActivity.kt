@@ -1,7 +1,7 @@
 package com.example.gatherly
 
-import GoogleAuth
 import android.app.Activity
+import android.content.Context
 import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
@@ -34,41 +34,41 @@ import androidx.compose.material3.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.navigation.NavHost
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import com.example.gatherly.ui.theme.GatherlyTheme
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.common.api.ApiException
 
 class MainActivity : ComponentActivity() {
     private lateinit var googleAuth: GoogleAuth
+    private var showLoginForm by mutableStateOf(false)
+    private var showRegistrationForm by mutableStateOf(false)
+
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         googleAuth = GoogleAuth(this)
-        setContent {
-            GatherlyTheme {
-                var showLoginForm by remember { mutableStateOf(false) }
-                var showRegistrationForm by remember { mutableStateOf(false) }
 
-                if (!showLoginForm && !showRegistrationForm) {
-                    Opening(
-                        onRegisterClicked = { showRegistrationForm = true },
-                        onSignInClicked = { showLoginForm = true }
-                    )
-                }
-                else if (showLoginForm) {
-                    LoginEntry { initiateGoogleSignIn() }
-                }
-                else if(showRegistrationForm)
-                {
-                    PassingRequest{ initiateGoogleSignIn() }
-                }
+        setContent {
+            val navController = rememberNavController()
+            GatherlyTheme {
+                Navigation(navController = navController, showLoginForm = showLoginForm, showRegistrationForm = showRegistrationForm,
+                    onRegisterClicked = { showRegistrationForm = true },
+                    onSignInClicked = { showLoginForm = true },
+                    onGoogleSignInRequested = { initiateGoogleSignIn() }
+                )
             }
         }
-
-
     }
+
 
     private fun initiateGoogleSignIn() {
         val signInIntent = googleAuth.getSignInIntent()
@@ -91,18 +91,38 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-
-@OptIn(ExperimentalMaterial3Api::class)///calling for home screen
 @Composable
-fun PassingRequest(onSignInRequested: () -> Unit) {
-    FormEntry(onSignInRequested)
+fun Navigation(navController: NavHostController, showLoginForm: Boolean, showRegistrationForm: Boolean, onRegisterClicked: () -> Unit, onSignInClicked: () -> Unit, onGoogleSignInRequested: () -> Unit) {
+    NavHost(navController = navController, startDestination = Routes.HomePage.route) {
+        composable(Routes.HomePage.route) {
+            if (!showLoginForm && !showRegistrationForm) {
+                Opening(
+                    onRegisterClicked = onRegisterClicked,
+                    onSignInClicked = onSignInClicked
+                )
+            } else if (showLoginForm) {
+                LoginEntry(navController, onGoogleSignInRequested = onGoogleSignInRequested)
+            } else if (showRegistrationForm) {
+                FormEntry(
+                    onGoogleSignInRequested = onGoogleSignInRequested,
+                    onNavigateToLogin = { onSignInClicked() }
+                )
+            }
+        }
+        composable(Routes.YourGroupsPage.route) {
+            YourGroupsPage()
+        }
+    }
 }
+
+
 
 
 //class MainActivity : ComponentActivity() { override fun onCreate(savedInstanceState: Bundle?) { super.onCreate(savedInstanceState) setContent { EventMenuBar() } } }
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun FormEntry(onGoogleSignInRequested: () -> Unit) {
+fun FormEntry(onGoogleSignInRequested: () -> Unit, onNavigateToLogin: () -> Unit) {
+    val context = LocalContext.current
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var registerInSuccess by remember { mutableStateOf(false) }
@@ -196,7 +216,7 @@ fun FormEntry(onGoogleSignInRequested: () -> Unit) {
                     passwordError = getPasswordValidationError(password)
                     if (emailError == null && passwordError == null) {
                         val userData = UserData(email = email, password = password)
-                        storeSignInDetails(userData)  // Store user data on successful sign-in
+                        storeSignInDetails(context, userData)  // Store user data on successful sign-in
                         registerInSuccess = true
                     }
 
@@ -212,20 +232,29 @@ fun FormEntry(onGoogleSignInRequested: () -> Unit) {
 
             if (registerInSuccess) {
                 Text("Registration successful!", color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 16.dp))
+                Button(
+                    onClick = onNavigateToLogin,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp)
+                        .clip(CircleShape),
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.onTertiaryContainer)
+                ) {
+                    Text("Continue to sign in", style = MaterialTheme.typography.labelLarge.copy(color = MaterialTheme.colorScheme.onPrimary))
+                }
             }
+
+
+
         }
     }
 }
 
 
-fun storeSignInDetails(userData: UserData) {
-    // Hash the password for logging (simple example, replace with actual hashing in production)
-    val hashedPassword = userData.password.hashCode().toString()
-    println("Storing user details: Email = ${userData.email}, Password = ${userData.password}")
-    // Log the information safely
-    Log.d("SignInData", "User data stored with email: ${userData.email} and hashed password: $hashedPassword")
-
-    // Replace the above with actual storage logic, such as saving to encrypted SharedPreferences or a database
+fun storeSignInDetails(context: Context, userData: UserData) {
+    val userPreferences = UserPreferences(context)
+    userPreferences.saveUser(userData)
+    Log.d("SignInData", "User data stored with email: ${userData.email}")
 }
 
 fun getEmailValidationError(email: String): String? {
@@ -273,3 +302,5 @@ fun GreetingPreview() {
         HomeMenuBar()
     }
 }*/
+
+

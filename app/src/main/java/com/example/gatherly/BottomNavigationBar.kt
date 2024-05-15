@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -31,6 +32,7 @@ import com.example.gatherly.viewmodel.UserViewModel
 
 
 @RequiresApi(Build.VERSION_CODES.O)
+
 
 @Composable
 fun BottomNavigationBar(eventViewModel: EventViewModel, userViewModel: UserViewModel, groupViewModel: GroupViewModel, inviteViewModel: InviteViewModel, userId: Int) {
@@ -77,8 +79,11 @@ fun BottomNavigationBar(eventViewModel: EventViewModel, userViewModel: UserViewM
             composable(Routes.EventListPage.value) {
                 EventListPage(navController, eventViewModel, userId)
             }
-            composable(Routes.Account.value){
-                Account(navController)
+            //composable(Routes.Calendar.value) {
+                //Calendar(navController)
+            //}
+            composable(Routes.Account.route){
+                Account(navController, userData)
             }
             composable(Routes.CreateGroup.value) {
                 CreateGroup(navController, userViewModel, groupViewModel)

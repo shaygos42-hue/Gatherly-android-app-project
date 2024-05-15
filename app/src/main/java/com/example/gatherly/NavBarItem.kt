@@ -17,17 +17,19 @@ data class NavBarItem(
             NavBarItem(
                 label = "Home",
                 icon = Icons.Filled.Home,
+                //route = Routes.HomePage.route
                 route = Routes.GroupListPage.value
             ),
             NavBarItem(
                 label = "Events",
                 icon = Icons.Filled.DateRange,
+                //route = Routes.Calendar.route
                 route = Routes.EventListPage.value
             ),
             NavBarItem(
                 label = "Account",
                 icon = Icons.Filled.AccountCircle,
-                route = Routes.Account.value
+                route = Routes.Account.route
             )
         )
     }

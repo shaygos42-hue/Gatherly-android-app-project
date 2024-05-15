@@ -18,7 +18,7 @@ import com.example.gatherly.entities.Group
 
 
 @Composable
-fun Home(navController: NavHostController) {
+fun HomeScreen(navController: NavHostController) {
     Box(modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
@@ -52,5 +52,6 @@ fun Home(navController: NavHostController) {
             )
         }
     }
+    //navController.navigate(YourGroupsPage())
 }
 

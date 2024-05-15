@@ -1,9 +1,9 @@
 package com.example.gatherly
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.BottomNavigation
-import androidx.compose.material.BottomNavigationItem
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Home
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -11,7 +11,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
@@ -19,21 +18,36 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.example.gatherly.view.CreateEvent
+import com.example.gatherly.view.CreateGroup
+import com.example.gatherly.view.EventListPage
+import com.example.gatherly.view.GroupListPage
+import com.example.gatherly.viewmodel.EventViewModel
+import com.example.gatherly.view.InvitePage
+import com.example.gatherly.view.MapScreen
+import com.example.gatherly.view.ViewGroup
+import com.example.gatherly.viewmodel.GroupViewModel
+import com.example.gatherly.viewmodel.InviteViewModel
+import com.example.gatherly.viewmodel.UserViewModel
 
-//@Preview
+
+@RequiresApi(Build.VERSION_CODES.O)
+
+
 @Composable
-fun BottomNavigationBar(navController: NavHostController,
-                        userData: UserDataGoogle?) {
-
+fun BottomNavigationBar(eventViewModel: EventViewModel, userViewModel: UserViewModel, groupViewModel: GroupViewModel, inviteViewModel: InviteViewModel, userId: Int) {
+    val navController = rememberNavController()
 
     Scaffold(
         bottomBar = {
-            BottomNavigation(backgroundColor = Color.LightGray) {
+            NavigationBar(
+                containerColor = Color.LightGray
+            ) {
                 val navBackStackEntry by navController.currentBackStackEntryAsState()
                 val currentDestination = navBackStackEntry?.destination
 
                 NavBarItem().NavBarItems().forEach { navItem ->
-                    BottomNavigationItem(
+                    NavigationBarItem(
                         icon = { Icon(navItem.icon, contentDescription = null) },
                         label = { Text(text = navItem.label) },
                         selected = currentDestination?.hierarchy?.any {
@@ -56,11 +70,14 @@ fun BottomNavigationBar(navController: NavHostController,
         paddingValues ->
         NavHost(
             navController,
-            startDestination = Routes.HomePage.route,
+            startDestination = Routes.GroupListPage.value,
             Modifier.padding(paddingValues)
         ) {
-            composable(Routes.HomePage.route) {
-                HomeScreen(navController)
+            composable(Routes.GroupListPage.value) {
+                GroupListPage(navController, groupViewModel, userId = userId)
+            }
+            composable(Routes.EventListPage.value) {
+                EventListPage(navController, eventViewModel, userId)
             }
             //composable(Routes.Calendar.value) {
                 //Calendar(navController)
@@ -68,7 +85,26 @@ fun BottomNavigationBar(navController: NavHostController,
             composable(Routes.Account.route){
                 Account(navController, userData)
             }
+            composable(Routes.CreateGroup.value) {
+                CreateGroup(navController, userViewModel, groupViewModel)
+//                EditGroup(navController, userViewModel, groupViewModel, 1)
+            }
+            composable(Routes.ViewGroup.value+"/{groupId}") { backStackEntry ->
+                val groupIdString = backStackEntry.arguments?.getString("groupId")
+                val groupId = groupIdString!!.toInt()
+                ViewGroup(navController, eventViewModel, groupId, userId)
+            }
+            composable(Routes.CreateEvent.value+"/{groupId}") {backStackEntry ->
+                val groupIdString = backStackEntry.arguments?.getString("groupId")
+                val groupId = groupIdString!!.toInt()
+                CreateEvent(navController, eventViewModel, groupId)
+            }
+            composable(Routes.InvitePage.value) {
+                InvitePage(navController, inviteViewModel, userId)
+            }
+            composable(Routes.MapBoxPage.value) {
+                MapScreen(navController)
+            }
         }
     }
-
 }

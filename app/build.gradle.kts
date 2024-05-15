@@ -2,6 +2,7 @@ plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("com.google.gms.google-services")
+    id("com.google.devtools.ksp")
 }
 
 android {
@@ -68,6 +69,14 @@ dependencies {
     implementation("org.jetbrains:annotations:15.0")
     implementation("org.jetbrains:annotations:15.0")
     implementation("org.jetbrains:annotations:15.0")
+    implementation("androidx.room:room-runtime:2.6.1")
+    implementation("androidx.room:room-ktx:2.6.1")
+    implementation("androidx.room:room-common:2.6.1")
+    ksp("androidx.room:room-compiler:2.6.1")
+    implementation ("androidx.lifecycle:lifecycle-livedata-ktx:2.6.1")
+    implementation("androidx.compose.runtime:runtime-livedata:1.6.1")
+    implementation("com.maxkeppeler.sheets-compose-dialogs:core:1.2.0")
+    implementation("com.maxkeppeler.sheets-compose-dialogs:color:1.2.0")
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test.ext:junit:1.1.5")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
@@ -78,8 +87,11 @@ dependencies {
     implementation("com.google.android.gms:play-services-auth:21.1.1")
     implementation ("io.coil-kt:coil-compose:2.2.2")
     implementation ("androidx.lifecycle:lifecycle-runtime-compose:2.7.0")
-
-
-
-
+    implementation("androidx.compose.runtime:runtime-livedata:1.6.7")
+    implementation("com.mapbox.maps:android:11.3.0")
+    implementation("com.mapbox.extension:maps-compose:11.3.0") // If you're using compose also add the compose extension
+    implementation("com.google.android.gms:play-services-location:21.0.1")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.6.4")
+    implementation("androidx.navigation:navigation-runtime-ktx:2.7.7")
+    implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")
 }

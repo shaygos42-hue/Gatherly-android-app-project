@@ -3,5 +3,6 @@
     <string name="default_web_client_id">734320534219-r6f3hpnafka2jn0lvuga4ghqvvk07hia.apps.googleusercontent.com</string>
     <string name="dummy_button">Dummy Button</string>
     <string name="dummy_content">DUMMY\nCONTENT</string>
+    <string name="mapbox_access_token">pk.eyJ1Ijoia2ltY2FiaWdhcyIsImEiOiJjbHZkN2RpemUwcjIzMmlwZmoyOGV0czhkIn0.5-pe9c2CZ2E2HTfcP5Zf6g</string>
 
 </resources>

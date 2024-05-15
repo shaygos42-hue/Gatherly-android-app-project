@@ -8,6 +8,7 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.viewModels
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -31,6 +32,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material3.*
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -47,43 +49,52 @@ import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.common.api.ApiException
 
 class MainActivity : ComponentActivity() {
-    private lateinit var googleAuth: GoogleAuth
-    private var showLoginForm by mutableStateOf(false)
-    private var showRegistrationForm by mutableStateOf(false)
+    private lateinit var googleSignInHelper: GoogleSignInHelper
 
-
+    private val mainViewModel: MainViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        googleAuth = GoogleAuth(this)
+        googleSignInHelper = GoogleSignInHelper(this)
 
         setContent {
             val navController = rememberNavController()
+            val showLoginForm by mainViewModel.showLoginForm.collectAsState()
+            val showRegistrationForm by mainViewModel.showRegistrationForm.collectAsState()
+            val isSignedIn by mainViewModel.isSignedIn.collectAsState()
+            val userData by mainViewModel.userData.collectAsState()
+
             GatherlyTheme {
-                Navigation(navController = navController, showLoginForm = showLoginForm, showRegistrationForm = showRegistrationForm,
-                    onRegisterClicked = { showRegistrationForm = true },
-                    onSignInClicked = { showLoginForm = true },
-                    onGoogleSignInRequested = { initiateGoogleSignIn() }
+                Navigation(
+                    navController = navController,
+                    showLoginForm = showLoginForm,
+                    showRegistrationForm = showRegistrationForm,
+                    isSignedIn = isSignedIn,
+                    userData = userData,
+                    onRegisterClicked = { mainViewModel.onRegisterClicked() },
+                    onSignInClicked = { mainViewModel.onSignInClicked() },
+                    onGoogleSignInRequested = { initiateGoogleSignIn() },
+                    onSignOutClicked = { initiateGoogleSignOut { mainViewModel.onSignOut() } }
                 )
             }
         }
     }
 
-
     private fun initiateGoogleSignIn() {
-        val signInIntent = googleAuth.getSignInIntent()
+        val signInIntent = googleSignInHelper.getSignInIntent()
         googleSignInLauncher.launch(signInIntent)
     }
 
+    private fun initiateGoogleSignOut(onSignOutComplete: () -> Unit) {
+        googleSignInHelper.signOut(onSignOutComplete)
+    }
+
     private val googleSignInLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        if (result.resultCode == Activity.RESULT_OK && result.data != null) {
-            try {
-                val account = googleAuth.handleSignInResult(GoogleSignIn.getSignedInAccountFromIntent(result.data))
-                if (account != null) {
-                    Toast.makeText(this, "Signed in as ${account.email}", Toast.LENGTH_SHORT).show()
-                }
-            } catch (apiException: ApiException) {
-                Toast.makeText(this, "Sign in failed: ${apiException.statusCode}", Toast.LENGTH_SHORT).show()
+        if (result.resultCode == Activity.RESULT_OK) {
+            val user = googleSignInHelper.handleSignInResult(result.data)
+            if (user != null) {
+                Toast.makeText(this, "Signed in as ${user.email}", Toast.LENGTH_SHORT).show()
+                mainViewModel.onSignInSuccess(user) // Update the ViewModel state
             }
         } else {
             Toast.makeText(this, "Sign-In Cancelled", Toast.LENGTH_SHORT).show()
@@ -92,36 +103,78 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun Navigation(navController: NavHostController, showLoginForm: Boolean, showRegistrationForm: Boolean, onRegisterClicked: () -> Unit, onSignInClicked: () -> Unit, onGoogleSignInRequested: () -> Unit) {
-    NavHost(navController = navController, startDestination = Routes.HomePage.route) {
+fun Navigation(
+    navController: NavHostController,
+    showLoginForm: Boolean,
+    showRegistrationForm: Boolean,
+    isSignedIn: Boolean,
+    userData: UserDataGoogle?,
+    onRegisterClicked: () -> Unit,
+    onSignInClicked: () -> Unit,
+    onGoogleSignInRequested: () -> Unit,
+    onSignOutClicked: () -> Unit
+) {
+    NavHost(navController, startDestination = Routes.HomePage.route) {
         composable(Routes.HomePage.route) {
-            if (!showLoginForm && !showRegistrationForm) {
-                Opening(
-                    onRegisterClicked = onRegisterClicked,
-                    onSignInClicked = onSignInClicked
-                )
-            } else if (showLoginForm) {
-                LoginEntry(navController, onGoogleSignInRequested = onGoogleSignInRequested)
-            } else if (showRegistrationForm) {
-                FormEntry(
-                    onGoogleSignInRequested = onGoogleSignInRequested,
-                    onNavigateToLogin = { onSignInClicked() }
-                )
+            when {
+                showLoginForm -> {
+                    LoginEntry(
+                        navController = navController,
+                        onGoogleSignInRequested = onGoogleSignInRequested,
+                        onSignOutClicked = onSignOutClicked
+                    )
+                }
+                showRegistrationForm -> {
+                    FormEntry(
+                        onGoogleSignInRequested = onGoogleSignInRequested,
+                        onNavigateToLogin = onSignInClicked,
+                        onSignOutClicked = onSignOutClicked
+                    )
+                }
+                else -> {
+                    Opening(
+                        onRegisterClicked = onRegisterClicked,
+                        onSignInClicked = onSignInClicked
+                    )
+                }
             }
         }
+        composable(Routes.Account.route) {
+            Account(navController, userData)
+        }
         composable(Routes.YourGroupsPage.route) {
-            YourGroupsPage()
+            YourGroupsPage(navController)
+        }
+        composable(Routes.InitialEntry.route)
+        {
+            Opening(
+                onRegisterClicked = { navController.navigate(Routes.HomePage.route) },
+                onSignInClicked = { navController.navigate(Routes.HomePage.route) }
+            )
         }
     }
 }
 
+
+@Composable
+fun SignOutButton(onSignOutClicked: () -> Unit) {
+    Button(
+        onClick = onSignOutClicked,
+        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.onTertiaryContainer),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(16.dp)
+    ) {
+        Text("Unlink Google account", style = MaterialTheme.typography.labelLarge.copy(color = MaterialTheme.colorScheme.onPrimary))
+    }
+}
 
 
 
 //class MainActivity : ComponentActivity() { override fun onCreate(savedInstanceState: Bundle?) { super.onCreate(savedInstanceState) setContent { EventMenuBar() } } }
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun FormEntry(onGoogleSignInRequested: () -> Unit, onNavigateToLogin: () -> Unit) {
+fun FormEntry(onGoogleSignInRequested: () -> Unit, onNavigateToLogin: () -> Unit, onSignOutClicked: () -> Unit) {
     val context = LocalContext.current
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
@@ -129,6 +182,7 @@ fun FormEntry(onGoogleSignInRequested: () -> Unit, onNavigateToLogin: () -> Unit
     var emailError by remember { mutableStateOf<String?>(null) }
     var passwordError by remember { mutableStateOf<String?>(null) }
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(rememberTopAppBarState())
+
 
 
     Scaffold(
@@ -150,6 +204,7 @@ fun FormEntry(onGoogleSignInRequested: () -> Unit, onNavigateToLogin: () -> Unit
                 },
 
                 actions = {
+
                     IconButton(onClick = { /**/ }) {
                         Icon(
                             imageVector = Icons.Filled.Notifications,
@@ -243,6 +298,7 @@ fun FormEntry(onGoogleSignInRequested: () -> Unit, onNavigateToLogin: () -> Unit
                     Text("Continue to sign in", style = MaterialTheme.typography.labelLarge.copy(color = MaterialTheme.colorScheme.onPrimary))
                 }
             }
+            SignOutButton(onSignOutClicked = onSignOutClicked)
 
 
 

@@ -2,6 +2,7 @@ package com.example.gatherly
 
 
 sealed class Routes(val route: String) {
+    object InitialEntry : Routes("InitialEntry")
     object HomePage : Routes("HomePage")
     object Account : Routes("Account")
     object YourGroupsPage : Routes("YourGroupsPage")

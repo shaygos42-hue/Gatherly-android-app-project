@@ -14,15 +14,17 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 
-@Preview
+//@Preview
 @Composable
-fun BottomNavigationBar() {
-    val navController = rememberNavController()
+fun BottomNavigationBar(navController: NavHostController,
+                        userData: UserDataGoogle?) {
+
 
     Scaffold(
         bottomBar = {
@@ -64,7 +66,7 @@ fun BottomNavigationBar() {
                 //Calendar(navController)
             //}
             composable(Routes.Account.route){
-                Account(navController)
+                Account(navController, userData)
             }
         }
     }

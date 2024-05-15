@@ -24,7 +24,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.navigation.NavHostController
 
 @Composable
-fun YourGroupsPage() {
+fun YourGroupsPage(navController: NavHostController) {
     Column(
         modifier = Modifier.padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp) // Increased space between items
@@ -61,7 +61,8 @@ fun YourGroupsPage() {
 
         // Live Location Button
         Button(
-            onClick = { /* Handle Live Location button click */ },
+            onClick = { navController.navigate(Routes.Account.route) } // Navigate to the Account page
+            ,
             modifier = Modifier.fillMaxWidth(),
         ) {
             Text(text = "Live Location", color = Color.White)
@@ -120,5 +121,5 @@ fun GroupItem(group: GroupItemData) {
 @Preview(showBackground = true)
 @Composable
 fun PreviewYourGroupsPage() {
-    YourGroupsPage()
+    //YourGroupsPage()
 }

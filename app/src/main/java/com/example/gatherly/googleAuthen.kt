@@ -33,6 +33,9 @@ class GoogleAuth(context: Context) {
             throw apiException
         }
     }
+
+    fun signOut() = googleSignInClient.signOut()
+
 }
 
 

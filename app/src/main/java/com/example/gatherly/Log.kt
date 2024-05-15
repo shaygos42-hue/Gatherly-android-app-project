@@ -40,7 +40,7 @@ import androidx.navigation.NavHostController
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LoginEntry(navController: NavHostController, onGoogleSignInRequested: () -> Unit) {
+fun LoginEntry(navController: NavHostController, onGoogleSignInRequested: () -> Unit, onSignOutClicked: () -> Unit) {
     val context = LocalContext.current
     val userPreferences = UserPreferences(context)
     var email by remember { mutableStateOf("") }
@@ -150,6 +150,8 @@ fun LoginEntry(navController: NavHostController, onGoogleSignInRequested: () -> 
                     Text(error, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(top = 16.dp))
                 }
             }
+            SignOutButton(onSignOutClicked = onSignOutClicked)
+
 
         }
     }
